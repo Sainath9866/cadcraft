@@ -92,7 +92,7 @@ SPEED OPTIMIZATION:
                 lambda: self.client.messages.create(
                     model="claude-3-5-sonnet-20241022",  # Faster model
                     max_tokens=1200,  # Optimized for speed
-create the                    temperature=0.0,  # More deterministic
+                    temperature=0.0,  # More deterministic
                     messages=[
                         {
                             "role": "user",
