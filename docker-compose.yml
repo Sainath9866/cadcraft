@@ -1,0 +1,45 @@
+
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./.env
+      - ./backend/.env
+    environment:
+      - DEBUG=True
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/temp_cadquery:/app/temp_cadquery
+    depends_on:
+      - cadquery-executor
+    restart: unless-stopped
+
+  cadquery-executor:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.cadquery
+    image: cadquery-executor
+    command: ["python", "-c", "import time; print('CADQuery executor ready'); time.sleep(3600)"]
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  uploads:
+  temp_cadquery:
